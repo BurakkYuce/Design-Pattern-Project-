@@ -1,0 +1,26 @@
+@startuml seq-memento
+title Memento - save and restore a named checkpoint
+actor User
+participant "editor : Editor" as E
+participant "drawing : Drawing\n<<Originator>>" as D
+participant "m : Snapshot\n<<Memento>>" as M
+participant "snapshots : SnapshotManager\n<<Caretaker>>" as SM
+participant "history : CommandHistory" as H
+participant "cmd : RestoreSnapshotCommand" as R
+User -> E : saveSnapshot("v1")
+E -> D : createMemento("v1")
+D -> M ** : new Snapshot(deep copies of shapes, nextId)
+D --> E : m
+E -> SM : save("v1", m)
+... user keeps editing ...
+User -> E : restoreSnapshot("v1")
+E -> SM : get("v1")
+SM --> E : m
+E -> H : execute(new RestoreSnapshotCommand(drawing, m))
+H -> R : execute()
+R -> D : createMemento("before")
+note right : kept so the restore\nitself can be undone
+R -> D : restore(m)
+D -> M : read shapes, nextId\n(only Drawing can)
+D -> D : replace shapes with copies
+@enduml

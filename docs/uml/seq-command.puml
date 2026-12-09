@@ -1,0 +1,31 @@
+@startuml seq-command
+title Command - execute, undo and redo of a move
+actor User
+participant "cli : CommandLineInterface" as CLI
+participant "editor : Editor" as E
+participant "history : CommandHistory" as H
+participant "cmd : MoveCommand" as C
+participant "drawing : Drawing" as D
+participant "shape : Shape" as S
+User -> CLI : "move 3 10 0"
+CLI -> E : move(3, 10, 0)
+E -> C ** : new MoveCommand(drawing, 3, 10, 0)
+E -> H : execute(cmd)
+H -> C : execute()
+C -> D : find(3)
+C -> S : move(10, 0)
+H -> H : undoStack.push(cmd)\nredoStack.clear()
+User -> CLI : "undo"
+CLI -> E : undo()
+E -> H : undo()
+H -> H : cmd = undoStack.pop()
+H -> C : undo()
+C -> S : move(-10, 0)
+H -> H : redoStack.push(cmd)
+User -> CLI : "redo"
+CLI -> E : redo()
+E -> H : redo()
+H -> C : execute()
+C -> S : move(10, 0)
+H -> H : undoStack.push(cmd)
+@enduml

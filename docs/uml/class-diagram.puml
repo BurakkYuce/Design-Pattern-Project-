@@ -1,0 +1,171 @@
+@startuml class-diagram
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontSize 11
+title VectorDraw - Class Diagram
+
+package model {
+  abstract class Shape <<Component, Prototype, Element>> {
+    - id : int
+    - stroke : String
+    - fill : String
+    + {abstract} move(dx, dy)
+    + {abstract} getBounds() : Bounds
+    + {abstract} copy() : Shape
+    + {abstract} accept(v : ShapeVisitor)
+    + findById(id) : Shape
+    + setFill(c) / setStroke(c)
+  }
+  class Circle <<Leaf>>
+  class Rectangle <<Leaf>>
+  class Line <<Leaf>>
+  class Text <<Leaf>>
+  class ShapeGroup <<Composite>> {
+    - children : List<Shape>
+    + add(s : Shape)
+    + remove(s : Shape)
+    + getChildren() : List<Shape>
+  }
+  class Drawing <<Receiver, Originator>> {
+    - shapes : List<Shape>
+    - nextId : int
+    + add(s) / insert(i, s) / remove(id)
+    + find(id) : Shape
+    + accept(v : ShapeVisitor)
+    + createMemento(label) : DrawingMemento
+    + restore(m : DrawingMemento)
+  }
+  class "Drawing.Snapshot" as Snapshot <<ConcreteMemento>> {
+    - shapes : List<Shape>
+    - nextId : int
+  }
+}
+
+package memento {
+  interface DrawingMemento <<Memento>> {
+    + getLabel() : String
+    + getCreatedAt()
+    + getShapeCount() : int
+  }
+  class SnapshotManager <<Caretaker>> {
+    - snapshots : Map<String, DrawingMemento>
+    + save(name, m)
+    + get(name) : DrawingMemento
+  }
+}
+
+package command {
+  interface Command <<Command>> {
+    + execute()
+    + undo()
+    + getName() : String
+  }
+  class CommandHistory <<Invoker>> {
+    - undoStack : Deque<Command>
+    - redoStack : Deque<Command>
+    + execute(c : Command)
+    + undo() : Command
+    + redo() : Command
+  }
+  class AddShapeCommand
+  class DeleteShapeCommand
+  class MoveCommand
+  class GroupCommand
+  class UngroupCommand
+  class EditTextCommand
+  abstract class SnapshotCommand {
+    - before : DrawingMemento
+    - after : DrawingMemento
+    # {abstract} apply()
+  }
+  class ChangeStyleCommand
+  class RestoreSnapshotCommand
+}
+
+package prototype {
+  class PrototypeRegistry <<PrototypeManager>> {
+    - prototypes : Map<String, Shape>
+    + register(name, s)
+    + create(name, x, y) : Shape
+  }
+  class Clipboard <<Client>> {
+    - content : Shape
+    + copy(s)
+    + pasteCopy() : Shape
+  }
+}
+
+package visitor {
+  interface ShapeVisitor <<Visitor>> {
+    + visitCircle(c)
+    + visitRectangle(r)
+    + visitLine(l)
+    + visitText(t)
+    + visitGroup(g)
+  }
+  class SvgExportVisitor
+  class JsonExportVisitor
+  class PngExportVisitor
+  class StatisticsVisitor
+  class TreePrintVisitor
+}
+
+package cli {
+  class Editor <<Client>>
+  class CommandLineInterface
+  class Main
+}
+
+' Composite
+Shape <|-- Circle
+Shape <|-- Rectangle
+Shape <|-- Line
+Shape <|-- Text
+Shape <|-- ShapeGroup
+ShapeGroup o-- "0..*" Shape : children
+Drawing o-- "0..*" Shape : shapes
+
+' Memento
+DrawingMemento <|.. Snapshot
+Drawing +-- Snapshot
+Drawing ..> DrawingMemento : creates
+SnapshotManager o-- "0..*" DrawingMemento
+
+' Command
+Command <|.. AddShapeCommand
+Command <|.. DeleteShapeCommand
+Command <|.. MoveCommand
+Command <|.. EditTextCommand
+Command <|.. SnapshotCommand
+SnapshotCommand <|-- GroupCommand
+SnapshotCommand <|-- UngroupCommand
+SnapshotCommand <|-- ChangeStyleCommand
+SnapshotCommand <|-- RestoreSnapshotCommand
+CommandHistory o-- "0..*" Command
+AddShapeCommand --> Drawing : receiver
+SnapshotCommand --> DrawingMemento
+
+' Prototype
+PrototypeRegistry o-- "0..*" Shape : prototypes
+Clipboard o-- "0..1" Shape
+
+' Visitor
+ShapeVisitor <|.. SvgExportVisitor
+ShapeVisitor <|.. JsonExportVisitor
+ShapeVisitor <|.. PngExportVisitor
+ShapeVisitor <|.. StatisticsVisitor
+ShapeVisitor <|.. TreePrintVisitor
+Shape ..> ShapeVisitor : accept
+
+' CLI
+Main ..> CommandLineInterface
+CommandLineInterface --> Editor
+Editor --> Drawing
+Editor --> CommandHistory
+Editor --> SnapshotManager
+Editor --> Clipboard
+Editor --> PrototypeRegistry
+CommandLineInterface ..> ShapeVisitor : export / stats
+@enduml

@@ -1,0 +1,25 @@
+@startuml seq-visitor
+title Visitor - "export svg" (double dispatch)
+actor User
+participant "cli : CommandLineInterface" as CLI
+participant "v : SvgExportVisitor" as V
+participant "drawing : Drawing" as D
+participant "group : ShapeGroup" as G
+participant "rect : Rectangle" as R
+participant "circle : Circle" as C
+User -> CLI : "export svg out.svg"
+CLI -> V ** : SvgExportVisitor.export(drawing)
+V -> D : accept(v)
+D -> G : accept(v)
+G -> V : visitGroup(group)
+V -> V : write <g>
+V -> R : accept(v)
+R -> V : visitRectangle(rect)
+V -> V : write <rect .../>
+V -> V : write </g>
+D -> C : accept(v)
+C -> V : visitCircle(circle)
+V -> V : write <circle .../>
+V --> CLI : svg text
+CLI -> CLI : Files.writeString(out.svg)
+@enduml

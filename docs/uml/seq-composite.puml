@@ -1,0 +1,20 @@
+@startuml seq-composite
+title Composite - "move 25 0 30" on a nested group
+actor User
+participant "cmd : MoveCommand" as C
+participant "drawing : Drawing" as D
+participant "outer : ShapeGroup" as G
+participant "inner : ShapeGroup" as G2
+participant "rect : Rectangle" as R
+participant "text : Text" as T
+User -> C : execute()
+C -> D : find(25)
+D --> C : outer
+C -> G : move(0, 30)
+loop for each child
+  G -> G2 : move(0, 30)
+  G2 -> R : move(0, 30)
+  G2 -> T : move(0, 30)
+end
+note right of G : The client calls move() once;\nthe composite forwards it to\nall children recursively.
+@enduml

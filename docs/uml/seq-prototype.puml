@@ -1,0 +1,27 @@
+@startuml seq-prototype
+title Prototype - copy/paste and stamping a template
+actor User
+participant "editor : Editor" as E
+participant "clipboard : Clipboard" as CB
+participant "registry : PrototypeRegistry" as PR
+participant "src : ShapeGroup" as S
+participant "proto : ShapeGroup" as P
+participant "history : CommandHistory" as H
+User -> E : copy(3)
+E -> CB : copy(src)
+CB -> S : copy()
+S --> CB : deep clone (children cloned too)
+User -> E : paste()
+E -> CB : pasteCopy()
+CB -> CB : content.copy()
+CB --> E : clone
+E -> E : clone.move(20, 20)
+E -> H : execute(new AddShapeCommand(drawing, clone))
+User -> E : stamp("node", 330, 140)
+E -> PR : create("node", 330, 140)
+PR -> P : copy()
+P --> PR : clone
+PR -> PR : clone.move(to x, y)
+PR --> E : clone
+E -> H : execute(new AddShapeCommand(drawing, clone))
+@enduml
