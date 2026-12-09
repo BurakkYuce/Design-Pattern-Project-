@@ -1,0 +1,56 @@
+# VectorDraw demo script: builds a small system-architecture diagram.
+# Run:  java -jar target/vector-editor.jar examples/demo.txt
+
+# --- Composite: basic shapes, grouped into one diagram element ---
+add rect 40 60 160 60
+add text 60 98 "Web Client" 18
+color 1 lightyellow
+group 1 2
+
+# --- Prototype: copy/paste a group, then stamp ready-made templates ---
+copy 3
+paste
+move 4 -20 120
+label 6 "Mobile App"
+template list
+stamp node 330 140
+label 9 "API Server"
+color 8 lightgreen
+stamp database 620 120
+stamp decision 340 330
+label 20 "Cache?"
+
+# --- connectors ---
+add line 200 90 330 165
+add line 200 230 330 165
+add line 450 165 620 150
+add line 390 190 390 330
+
+# --- Composite again: nested groups (a group inside a group) ---
+group 3 4
+list
+
+# --- Command: undo / redo ---
+move 25 0 30
+history
+undo
+redo
+undo
+history
+
+# --- Memento: named checkpoints (restore is itself undoable) ---
+save final-layout
+delete 10
+move 7 100 100
+list
+restore final-layout
+undo
+redo
+snapshots
+
+# --- Visitor: statistics and exports ---
+stats
+export svg out/diagram.svg
+export json out/diagram.json
+export png out/diagram.png
+export html out/diagram.html

@@ -1,0 +1,163 @@
+draw> add rect 40 60 160 60
+Added #1 rect (40,60) 160x60 stroke=black fill=none
+draw> add text 60 98 "Web Client" 18
+Added #2 text (60,98) "Web Client" size=18 color=black
+draw> color 1 lightyellow
+Changed colour of #1.
+draw> group 1 2
+Created group #3.
+draw> copy 3
+Copied #3 to the clipboard.
+draw> paste
+Pasted as #4.
+draw> move 4 -20 120
+Moved #4.
+draw> label 6 "Mobile App"
+Changed text of #6.
+draw> template list
+  database -> group 4 parts, size 90x60
+  decision -> group 5 parts, size 100x60
+  node -> group 2 parts, size 120x50
+  start -> circle size 12x12
+draw> stamp node 330 140
+Stamped 'node' as #7.
+draw> label 9 "API Server"
+Changed text of #9.
+draw> color 8 lightgreen
+Changed colour of #8.
+draw> stamp database 620 120
+Stamped 'database' as #10.
+draw> stamp decision 340 330
+Stamped 'decision' as #15.
+draw> label 20 "Cache?"
+Changed text of #20.
+draw> add line 200 90 330 165
+Added #21 line (200,90)->(330,165) stroke=black
+draw> add line 200 230 330 165
+Added #22 line (200,230)->(330,165) stroke=black
+draw> add line 450 165 620 150
+Added #23 line (450,165)->(620,150) stroke=black
+draw> add line 390 190 390 330
+Added #24 line (390,190)->(390,330) stroke=black
+draw> group 3 4
+Created group #25.
+draw> list
+#25 group (2 children) bounds=[40,60 .. 200,260]
+  - #3 group (2 children) bounds=[40,60 .. 200,120]
+    - #1 rect (40,60) 160x60 stroke=black fill=lightyellow
+    - #2 text (60,98) "Web Client" size=18 color=black
+  - #4 group (2 children) bounds=[40,200 .. 200,260]
+    - #5 rect (40,200) 160x60 stroke=black fill=lightyellow
+    - #6 text (60,238) "Mobile App" size=18 color=black
+#7 group (2 children) bounds=[330,140 .. 450,190]
+  - #8 rect (330,140) 120x50 stroke=black fill=lightgreen
+  - #9 text (342,170) "API Server" size=16 color=black
+#10 group (4 children) bounds=[620,120 .. 710,180]
+  - #11 rect (620,120) 90x60 stroke=black fill=lightblue
+  - #12 line (620,130)->(710,130) stroke=black
+  - #13 line (620,136)->(710,136) stroke=black
+  - #14 text (634,165) "Database" size=14 color=black
+#15 group (5 children) bounds=[340,330 .. 440,390]
+  - #16 line (390,330)->(440,360) stroke=black
+  - #17 line (440,360)->(390,390) stroke=black
+  - #18 line (390,390)->(340,360) stroke=black
+  - #19 line (340,360)->(390,330) stroke=black
+  - #20 text (370,365) "Cache?" size=14 color=black
+#21 line (200,90)->(330,165) stroke=black
+#22 line (200,230)->(330,165) stroke=black
+#23 line (450,165)->(620,150) stroke=black
+#24 line (390,190)->(390,330) stroke=black
+draw> move 25 0 30
+Moved #25.
+draw> history
+  1. add rect #1
+  2. add text #2
+  3. color #1 fill=lightyellow
+  4. group [1, 2] -> #3
+  5. paste group #4
+  6. move #4 by (-20,120)
+  7. label #6 "Mobile App"
+  8. stamp node as group #7
+  9. label #9 "API Server"
+  10. color #8 fill=lightgreen
+  11. stamp database as group #10
+  12. stamp decision as group #15
+  13. label #20 "Cache?"
+  14. add line #21
+  15. add line #22
+  16. add line #23
+  17. add line #24
+  18. group [3, 4] -> #25
+  19. move #25 by (0,30)
+draw> undo
+Undone: move #25 by (0,30)
+draw> redo
+Redone: move #25 by (0,30)
+draw> undo
+Undone: move #25 by (0,30)
+draw> history
+  1. add rect #1
+  2. add text #2
+  3. color #1 fill=lightyellow
+  4. group [1, 2] -> #3
+  5. paste group #4
+  6. move #4 by (-20,120)
+  7. label #6 "Mobile App"
+  8. stamp node as group #7
+  9. label #9 "API Server"
+  10. color #8 fill=lightgreen
+  11. stamp database as group #10
+  12. stamp decision as group #15
+  13. label #20 "Cache?"
+  14. add line #21
+  15. add line #22
+  16. add line #23
+  17. add line #24
+  18. group [3, 4] -> #25
+  (undone) move #25 by (0,30)
+draw> save final-layout
+Saved snapshot 'final-layout'.
+draw> delete 10
+Deleted #10.
+draw> move 7 100 100
+Moved #7.
+draw> list
+#25 group (2 children) bounds=[40,60 .. 200,260]
+  - #3 group (2 children) bounds=[40,60 .. 200,120]
+    - #1 rect (40,60) 160x60 stroke=black fill=lightyellow
+    - #2 text (60,98) "Web Client" size=18 color=black
+  - #4 group (2 children) bounds=[40,200 .. 200,260]
+    - #5 rect (40,200) 160x60 stroke=black fill=lightyellow
+    - #6 text (60,238) "Mobile App" size=18 color=black
+#7 group (2 children) bounds=[430,240 .. 550,290]
+  - #8 rect (430,240) 120x50 stroke=black fill=lightgreen
+  - #9 text (442,270) "API Server" size=16 color=black
+#15 group (5 children) bounds=[340,330 .. 440,390]
+  - #16 line (390,330)->(440,360) stroke=black
+  - #17 line (440,360)->(390,390) stroke=black
+  - #18 line (390,390)->(340,360) stroke=black
+  - #19 line (340,360)->(390,330) stroke=black
+  - #20 text (370,365) "Cache?" size=14 color=black
+#21 line (200,90)->(330,165) stroke=black
+#22 line (200,230)->(330,165) stroke=black
+#23 line (450,165)->(620,150) stroke=black
+#24 line (390,190)->(390,330) stroke=black
+draw> restore final-layout
+Restored snapshot 'final-layout' (undo to go back).
+draw> undo
+Undone: restore 'final-layout'
+draw> redo
+Redone: restore 'final-layout'
+draw> snapshots
+  final-layout (8 shapes, saved 23:27:33)
+draw> stats
+Shapes by type: {group=6, line=10, rect=4, text=5}
+Total filled area: 30600
+Total line length: 1019.33
+Deepest group nesting: 2
+draw> export svg out/diagram.svg
+Exported SVG to out/diagram.svg
+draw> export json out/diagram.json
+Exported JSON to out/diagram.json
+draw> export png out/diagram.png
+Exported PNG to out/diagram.png
