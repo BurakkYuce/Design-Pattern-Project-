@@ -16,9 +16,9 @@ trade-offs, pattern mapping table and UML diagrams).
 
 | Member | Part of the project |
 |---|---|
-| _Name 1_ | Shape model – Composite and Prototype (`model`, `prototype`) |
-| _Name 2_ | Editing history – Command and Memento (`command`, `memento`) |
-| _Name 3_ | Output and CLI – Visitor exporters, CLI, unit tests (`visitor`, `cli`, `src/test`) |
+| _Burak Yüce_ | Shape model – Composite and Prototype (`model`, `prototype`) |
+| _Halil Emre Ünal_ | Editing history – Command and Memento (`command`, `memento`) |
+| _Osman Kaya_ | Output and CLI – Visitor exporters, CLI, unit tests (`visitor`, `cli`, `src/test`) |
 
 ## Requirements
 
