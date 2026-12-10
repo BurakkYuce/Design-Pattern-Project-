@@ -507,8 +507,9 @@ format means registering one more entry; the dispatch code itself is never modif
 
 ## 8. AI tool usage
 
-_(Fill in honestly before submitting.)_ Example: "We used Claude (Anthropic) as a support
-tool to discuss the pattern choices, to generate a first draft of the code skeleton, the
-UML diagram sources and this document, and to suggest unit tests. All group members
-reviewed, ran and modified the code, and each member can explain every part of the design
-and the implementation."
+After our group designed the system architecture and UML diagrams, we used AI (Claude,
+Anthropic) as a support tool during implementation and refactoring, as well as to suggest
+unit tests and draft the documentation. In particular, the HTML web-page exporter
+(`HtmlExportVisitor`) was generated with AI assistance rather than written from scratch by
+the team. All group members reviewed, ran, and tested the codebase, and each member can
+explain their part of the design and the implementation.
